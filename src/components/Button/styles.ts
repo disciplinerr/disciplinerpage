@@ -1,48 +1,56 @@
 import styled, { css } from 'styled-components';
 
 type Variant = 'primary' | 'ghost';
+type Size = 'sm' | 'md' | 'lg';
 
-// Botão/link estilizado com duas variantes. Usa transient prop ($variant) para
-// não vazar o atributo pro DOM.
-export const StyledButton = styled.a<{ $variant: Variant }>`
+const sizes: Record<Size, ReturnType<typeof css>> = {
+  sm: css`
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border-radius: 9px;
+  `,
+  md: css`
+    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 11px;
+  `,
+  lg: css`
+    font-size: 16px;
+    padding: 16px 30px;
+    border-radius: 12px;
+  `,
+};
+
+// Link de ação. Monocromático: primary é branco sólido, ghost é contorno.
+export const StyledButton = styled.a<{ $variant: Variant; $size: Size }>`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: ${({ theme }) => theme.spacing(2)};
-  font-weight: ${({ theme }) => theme.font.weightBold};
-  font-size: 1rem;
+  gap: 10px;
+  font-weight: ${({ $variant }) => ($variant === 'primary' ? 700 : 600)};
   line-height: 1;
-  padding: ${({ theme }) => `${theme.spacing(3.5)} ${theme.spacing(6)}`};
-  border-radius: ${({ theme }) => theme.radius.pill};
-  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 
-  &:hover {
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
+  ${({ $size }) => sizes[$size]}
 
   ${({ theme, $variant }) =>
     $variant === 'primary'
       ? css`
-          background: ${theme.colors.primary};
-          color: #fff;
-          box-shadow: ${theme.shadow.glow};
+          background: ${theme.colors.text};
+          color: ${theme.colors.bg};
 
           &:hover {
-            background: ${theme.colors.primaryHover};
+            background: ${theme.colors.hoverBtn};
+            transform: translateY(-1px);
           }
         `
       : css`
           background: transparent;
           color: ${theme.colors.text};
-          border: 1px solid ${theme.colors.border};
+          border: 1px solid ${theme.colors.borderStrong};
 
           &:hover {
-            border-color: ${theme.colors.primary};
-            background: ${theme.colors.surface};
+            border-color: ${theme.colors.textFaint};
           }
         `}
 `;

@@ -4,8 +4,9 @@ export const Bar = styled.header`
   position: sticky;
   top: 0;
   z-index: 50;
+  background: rgba(10, 10, 10, 0.82);
   backdrop-filter: blur(12px);
-  background: rgba(11, 15, 23, 0.72);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
@@ -13,34 +14,33 @@ export const Inner = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
+  gap: 24px;
+  height: ${({ theme }) => theme.layout.headerHeight};
 `;
 
 export const Brand = styled.a`
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing(2)};
-  font-weight: ${({ theme }) => theme.font.weightBold};
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
-`;
+  gap: 11px;
 
-export const Dot = styled.span`
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.primary};
-  box-shadow: ${({ theme }) => theme.shadow.glow};
+  span {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
 `;
 
 export const Nav = styled.nav`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing(7)};
+  gap: 26px;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 
   a {
     color: ${({ theme }) => theme.colors.textMuted};
-    font-weight: ${({ theme }) => theme.font.weightMedium};
     transition: color 0.2s ease;
 
     &:hover {
@@ -49,8 +49,34 @@ export const Nav = styled.nav`
   }
 
   @media (max-width: ${({ theme }) => theme.breakpoints.md}) {
-    a:not(:last-child) {
-      display: none;
-    }
+    display: none;
   }
+`;
+
+export const Right = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+`;
+
+export const LangSwitch = styled.div`
+  display: flex;
+  border: 1px solid ${({ theme }) => theme.colors.borderStrong};
+  border-radius: ${({ theme }) => theme.radius.md};
+  overflow: hidden;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 11px;
+  font-weight: 600;
+`;
+
+export const LangButton = styled.button<{ $active: boolean }>`
+  border: none;
+  cursor: pointer;
+  padding: 7px 11px;
+  font: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+  background: ${({ theme, $active }) =>
+    $active ? theme.colors.text : 'transparent'};
+  color: ${({ theme, $active }) =>
+    $active ? theme.colors.bg : theme.colors.textMuted};
 `;

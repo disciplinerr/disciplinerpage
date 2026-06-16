@@ -46,7 +46,7 @@ export default class MyDocument extends Document {
           <meta charSet="utf-8" />
           <meta
             name="description"
-            content="Discipliner — transforme intenção em hábito: desafios diários, rotina, controle financeiro e inglês técnico num só app."
+            content="Discipliner — disciplina não se baixa, se treina. Um desafio de matemática e código por dia, rotina que registra tudo e trilha Backend + DevOps sem atalhos. Open-source."
           />
           <link
             rel="preconnect"
@@ -58,7 +58,7 @@ export default class MyDocument extends Document {
             crossOrigin="anonymous"
           />
           <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
           />
         </Head>

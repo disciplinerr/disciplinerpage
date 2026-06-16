@@ -1,6 +1,7 @@
 import { createGlobalStyle } from 'styled-components';
 
-// Reset + base tipográfica aplicada uma vez no _app.
+// Reset + base do design: fundo quase preto, smoothing, seleção invertida e o
+// keyframe do cursor piscante usado no hero terminal.
 export const GlobalStyle = createGlobalStyle`
   *,
   *::before,
@@ -17,10 +18,10 @@ export const GlobalStyle = createGlobalStyle`
   body {
     background: ${({ theme }) => theme.colors.bg};
     color: ${({ theme }) => theme.colors.text};
-    font-family: ${({ theme }) => theme.font.family};
-    line-height: 1.6;
+    font-family: ${({ theme }) => theme.font.display};
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
   a {
@@ -30,11 +31,26 @@ export const GlobalStyle = createGlobalStyle`
 
   button {
     font-family: inherit;
-    cursor: pointer;
   }
 
   ::selection {
-    background: ${({ theme }) => theme.colors.primary};
-    color: #fff;
+    background: ${({ theme }) => theme.colors.text};
+    color: ${({ theme }) => theme.colors.bg};
+  }
+
+  @keyframes dBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 `;

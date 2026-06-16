@@ -1,43 +1,37 @@
-// Tokens de design centralizados. Tudo que muda de cor/espaçamento/raio vive aqui,
-// então o styled-components de cada componente referencia o tema em vez de hardcode.
+// Design tokens extraídos do design Discipliner (monocromático, alto contraste).
+// Tudo referencia estes valores — nada de cor hardcoded nos componentes.
 export const theme = {
   colors: {
-    bg: '#0b0f17',
-    bgElevated: '#121826',
-    surface: '#161e2e',
-    border: '#26304a',
-    primary: '#6366f1',
-    primaryHover: '#7c80ff',
-    accent: '#22d3ee',
-    text: '#e6ebf5',
-    textMuted: '#9aa6bf',
-    success: '#34d399',
-    danger: '#f87171',
+    bg: '#0a0a0a',
+    surface: '#101010',
+    surfaceAlt: '#0d0d0d',
+    text: '#fafafa',
+    textMuted: '#9a9a9a',
+    textFaint: '#6f6f6f',
+    border: '#1d1d1d',
+    borderMid: '#232323',
+    borderStrong: '#2e2e2e',
+    borderHover: '#3d3d3d',
+    hoverBtn: '#d9d9d9',
   },
-  radius: {
-    sm: '8px',
-    md: '14px',
-    lg: '22px',
-    pill: '999px',
-  },
-  spacing: (n: number) => `${n * 4}px`,
   font: {
-    family:
-      "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    weightRegular: 400,
-    weightMedium: 500,
-    weightBold: 700,
+    display: "'Archivo', Helvetica, Arial, sans-serif",
+    mono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
   },
   layout: {
     maxWidth: '1120px',
+    gutter: '24px',
+    headerHeight: '64px',
   },
-  shadow: {
-    soft: '0 10px 30px rgba(0, 0, 0, 0.35)',
-    glow: '0 0 40px rgba(99, 102, 241, 0.35)',
+  radius: {
+    sm: '6px',
+    md: '9px',
+    lg: '14px',
+    xl: '16px',
   },
   breakpoints: {
     sm: '640px',
-    md: '768px',
+    md: '860px',
     lg: '1024px',
   },
 } as const;

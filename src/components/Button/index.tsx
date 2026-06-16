@@ -3,13 +3,19 @@ import { StyledButton } from './styles';
 
 type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: 'primary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
 };
 
-// Link de ação. Como é uma landing estática, todo CTA é um <a>.
-export function Button({ variant = 'primary', children, ...rest }: ButtonProps) {
+// CTA da landing estática: todo botão é um <a>.
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  children,
+  ...rest
+}: ButtonProps) {
   return (
-    <StyledButton $variant={variant} {...rest}>
+    <StyledButton $variant={variant} $size={size} {...rest}>
       {children}
     </StyledButton>
   );

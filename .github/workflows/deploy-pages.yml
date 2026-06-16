@@ -44,11 +44,10 @@ jobs:
         run: touch out/.nojekyll
 
       - name: Configure Pages
+        # Pré-requisito (uma vez): Settings → Pages → Source: GitHub Actions.
+        # O GITHUB_TOKEN padrão não tem permissão para CRIAR o site do Pages,
+        # então habilite manualmente; depois disto o deploy roda sozinho.
         uses: actions/configure-pages@v5
-        with:
-          # Habilita o GitHub Pages no repo automaticamente (Source: Actions),
-          # evitando o erro "Get Pages site failed / Not Found" no primeiro deploy.
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
