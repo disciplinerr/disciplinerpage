@@ -18,5 +18,8 @@ yarn-error.log*
 .env*
 !.env.example
 
+# config de proteção da branch — importar manualmente no GitHub, nunca commitar
+protect-landing.json
+
 # sistema
 .DS_Store

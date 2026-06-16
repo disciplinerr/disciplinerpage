@@ -45,6 +45,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Habilita o GitHub Pages no repo automaticamente (Source: Actions),
+          # evitando o erro "Get Pages site failed / Not Found" no primeiro deploy.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
