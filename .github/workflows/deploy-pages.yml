@@ -4,7 +4,7 @@ name: Deploy landing to GitHub Pages
 # Também pode ser disparado manualmente em Actions.
 on:
   push:
-    branches: [landing]
+    branches: [develop]
   workflow_dispatch:
 
 # Permissões mínimas que o deploy-pages exige.
